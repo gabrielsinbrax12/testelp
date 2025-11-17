@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador de Lanternas LED</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .step {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #FFC107;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .option-card {
+            background: #f8f9fa;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .option-card.selected {
+            border-color: #FFC107;
+            background: #fff9e6;
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        .option-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .option-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .lantern-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lantern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .lantern-card.selected {
+            border-color: #FFC107;
+            background: #fff9e6;
+        }
+
+        .lantern-image {
+            width: 100%;
+            height: 220px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+
+        .lantern-image img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .lantern-name {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .lantern-subtitle {
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+
+        .preview-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .preview-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .preview-content {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .preview-image-container {
+            flex: 1;
+            min-width: 350px;
+            max-width: 600px;
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 450px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 2px solid #e0e0e0;
+        }
+
+        .preview-image img {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+        }
+
+        .preview-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            padding: 18px 22px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #FFC107;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .detail-value {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            background: #FFC107;
+            color: #2c3e50;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .step {
+                padding: 25px;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .preview-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚜 Configurador de Lanternas LED</h1>
+
+        <!-- Passo 1: Escolha do tipo de carretinha -->
+        <div class="step" id="step1">
+            <h2 class="step-title">1. Escolha o Tipo de Carretinha</h2>
+            <div class="options-grid">
+                <div class="option-card" onclick="selectCarretinha('fazendinha')">
+                    <div class="option-icon">🚜</div>
+                    <div class="option-title">Carretinha Fazendinha</div>
+                </div>
+                <div class="option-card" onclick="selectCarretinha('jetski')">
+                    <div class="option-icon">🚤</div>
+                    <div class="option-title">Carretinha Jet Ski / Náutica</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passo 2: Escolha da lanterna -->
+        <div class="step hidden" id="step2">
+            <h2 class="step-title">2. Selecione o Modelo de Lanterna LED</h2>
+            <div class="options-grid" id="lanternOptions"></div>
+        </div>
+
+        <!-- Passo 3: Visualização -->
+        <div class="preview-section hidden" id="step3">
+            <h2 class="preview-title">3. Visualize Sua Configuração Completa</h2>
+            <div class="preview-content">
+                <div class="preview-image-container">
+                    <div class="preview-image" id="previewImage">
+                        <img id="previewImg" src="" alt="Preview da configuração">
+                    </div>
+                </div>
+                <div class="preview-details">
+                    <div class="detail-item">
+                        <div class="detail-label">🚜 Tipo de Carretinha:</div>
+                        <div class="detail-value" id="detailCarretinha">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">💡 Modelo de Lanterna:</div>
+                        <div class="detail-value" id="detailLanterna">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">⚙️ Características Técnicas:</div>
+                        <div class="detail-value" id="detailCaracteristicas">-</div>
+                    </div>
+                    <button class="cta-button" onclick="solicitarOrcamento()">
+                        💬 SOLICITAR ORÇAMENTO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedCarretinha = null;
+        let selectedLanterna = null;
+
+        // ========================================
+        // COLE AQUI OS LINKS DAS SUAS IMAGENS
+        // ========================================
+        
+        // Imagens das lanternas isoladas (para os cards de seleção)
+        const imagensLanternas = {
+            LR396D: 'https://drive.google.com/file/d/1H_ZOgkFjdmqUd2JGQD3sc6ZwpCNFEg9s/view', // SUBSTITUA pelo link da sua imagem da lanterna LR396D
+            LR55SD: 'https://i.imgur.com/exemplo2.jpg'  // SUBSTITUA pelo link da sua imagem da lanterna LR55SD
+        };
+
+        // Imagens das carretinhas completas com lanternas (para o preview)
+        const imagensCarretinhas = {
+            fazendinha: {
+                LR396D: 'https://i.imgur.com/exemplo3.jpg', // SUBSTITUA: Fazendinha COM lanterna LR396D
+                LR55SD: 'https://i.imgur.com/exemplo4.jpg'  // SUBSTITUA: Fazendinha COM lanterna LR55SD
+            },
+            jetski: {
+                LR396D: 'https://i.imgur.com/exemplo5.jpg', // SUBSTITUA: Jet Ski COM lanterna LR396D
+                LR55SD: 'https://i.imgur.com/exemplo6.jpg'  // SUBSTITUA: Jet Ski COM lanterna LR55SD
+            }
+        };
+
+        const lanternas = {
+            fazendinha: [
+                {
+                    id: 'LR396D',
+                    nome: 'Lanterna LR396D',
+                    caracteristicas: 'LED Traseiro de alta intensidade, 12V/24V, Certificação IP67, Resistente a impactos e vibrações, Ideal para uso em fazendas e áreas rurais'
+                },
+                {
+                    id: 'LR55SD',
+                    nome: 'Lanterna LR55SD',
+                    caracteristicas: 'LED Multifuncional com tecnologia avançada, 12V/24V, Certificação IP68, Design moderno e robusto, Perfeita para carretinhas de carga'
+                }
+            ],
+            jetski: [
+                {
+                    id: 'LR396D',
+                    nome: 'Lanterna LR396D',
+                    caracteristicas: 'LED Traseiro de alta intensidade, 12V/24V, Certificação IP68, 100% à prova d\'água, Resistente à maresia e ambiente náutico'
+                },
+                {
+                    id: 'LR55SD',
+                    nome: 'Lanterna LR55SD',
+                    caracteristicas: 'LED Multifuncional submarino, 12V/24V, Certificação IP68, Totalmente vedada para uso náutico, Design aerodinâmico'
+                }
+            ]
+        };
+
+        function selectCarretinha(tipo) {
+            selectedCarretinha = tipo;
+            
+            document.querySelectorAll('#step1 .option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            setTimeout(() => {
+                document.getElementById('step2').classList.remove('hidden');
+                loadLanternas(tipo);
+                document.getElementById('step2').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 300);
+        }
+
+        function loadLanternas(tipo) {
+            const container = document.getElementById('lanternOptions');
+            container.innerHTML = '';
+
+            lanternas[tipo].forEach(lanterna => {
+                const card = document.createElement('div');
+                card.className = 'lantern-card';
+                card.onclick = () => selectLanterna(lanterna);
+                card.innerHTML = `
+                    <div class="lantern-image">
+                        <img src="${imagensLanternas[lanterna.id]}" alt="${lanterna.nome}" onerror="this.parentElement.innerHTML='<div style=\'font-size:3em\'>📷</div><div>Imagem não encontrada</div>'">
+                    </div>
+                    <div class="lantern-name">${lanterna.nome}</div>
+                    <div class="lantern-subtitle">Clique para visualizar na carretinha</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectLanterna(lanterna) {
+            selectedLanterna = lanterna;
+
+            document.querySelectorAll('#step2 .lantern-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            updatePreview();
+
+            setTimeout(() => {
+                document.getElementById('step3').classList.remove('hidden');
+                document.getElementById('step3').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 300);
+        }
+
+        function updatePreview() {
+            const carretinhaNomes = {
+                fazendinha: 'Carretinha Fazendinha',
+                jetski: 'Carretinha Jet Ski / Náutica'
+            };
+
+            const imagemCompleta = imagensCarretinhas[selectedCarretinha][selectedLanterna.id];
+            const imgElement = document.getElementById('previewImg');
+            imgElement.src = imagemCompleta;
+            imgElement.onerror = function() {
+                this.parentElement.innerHTML = '<div style="font-size:5em">📷</div><div style="color:#7f8c8d">Imagem não encontrada</div>';
+            };
+
+            document.getElementById('detailCarretinha').textContent = carretinhaNomes[selectedCarretinha];
+            document.getElementById('detailLanterna').textContent = selectedLanterna.nome;
+            document.getElementById('detailCaracteristicas').textContent = selectedLanterna.caracteristicas;
+        }
+
+        function solicitarOrcamento() {
+            const mensagem = `
+🎉 ORÇAMENTO SOLICITADO!
+
+📋 Detalhes da Configuração:
+━━━━━━━━━━━━━━━━━━━━━
+🚜 Carretinha: ${selectedCarretinha === 'fazendinha' ? 'Fazendinha' : 'Jet Ski / Náutica'}
+💡 Lanterna: ${selectedLanterna.nome}
+⚙️  Características: ${selectedLanterna.caracteristicas}
+
+✅ Em breve nossa equipe entrará em contato!
+            `;
+            alert(mensagem);
+        }
+    </script>
+</body>
+</html>
